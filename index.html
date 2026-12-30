@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#17142b">
+<meta name="description" content="Your personal 2027 bullet journal: build a meaningful, joyful and balanced year.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>2027 — The Year of Becoming</title>
+<style>
+:root{--ink:#17142b;--muted:#77738d;--paper:#f8f6ff;--card:#fff;--line:#e9e5f3;--purple:#6d4aff;--pink:#ff5d9e;--lime:#c8f169;--orange:#ff9b55;--blue:#61c7f2;--shadow:0 12px 35px #29204412;--radius:22px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer}
+.app{max-width:1180px;margin:auto;padding:20px 20px 100px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}.brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:-.04em}.brandmark{width:42px;height:42px;border-radius:14px;background:var(--ink);color:var(--lime);display:grid;place-items:center;font-size:23px;transform:rotate(-5deg)}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:.13em;text-transform:uppercase;font-weight:800}.top-actions{display:flex;gap:8px}.pillbtn,.btn{border:0;border-radius:14px;padding:11px 15px;font-weight:800}.pillbtn{background:#fff;border:1px solid var(--line);color:var(--ink)}.btn{background:var(--ink);color:#fff}.btn.primary{background:var(--purple)}.btn.lime{background:var(--lime);color:var(--ink)}.hero{background:var(--ink);color:white;border-radius:30px;padding:30px;position:relative;overflow:hidden;box-shadow:var(--shadow)}.hero:after{content:"";position:absolute;width:260px;height:260px;border-radius:50%;background:var(--pink);right:-70px;top:-115px;opacity:.95}.hero:before{content:"";position:absolute;width:130px;height:130px;border-radius:35px;background:var(--lime);right:120px;bottom:-90px;transform:rotate(28deg)}.hero-content{position:relative;z-index:1;max-width:650px}.eyebrow{font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:900;color:var(--lime)}h1{font-size:clamp(34px,6vw,62px);line-height:.98;letter-spacing:-.065em;margin:12px 0}.hero p{color:#d5d0e7;max-width:560px;line-height:1.55}.hero-meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}.tag{border:1px solid #ffffff30;border-radius:999px;padding:7px 11px;font-size:11px;font-weight:800;color:#fff}.hero-art{position:absolute;right:35px;bottom:15px;font-size:92px;transform:rotate(8deg);z-index:1;filter:drop-shadow(0 10px 10px #0004)}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;margin-top:18px}.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);min-width:0}.span8{grid-column:span 8}.span7{grid-column:span 7}.span6{grid-column:span 6}.span5{grid-column:span 5}.span4{grid-column:span 4}.full{grid-column:1/-1}.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}.sectionhead h2{margin:0;font-size:18px;letter-spacing:-.04em}.kicker{color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.13em;font-weight:900}.muted{color:var(--muted)}.quote-card{background:#f0ebff;border-radius:18px;padding:18px}.quote{font-size:19px;font-weight:850;letter-spacing:-.04em;line-height:1.25}.quote-fa{font-family:Georgia,serif;font-size:17px;line-height:1.8;text-align:right;margin-top:12px;color:#56428f}.tiny{font-size:12px;color:var(--muted)}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.stat{background:#f8f6fc;border-radius:15px;padding:13px}.stat strong{font-size:23px;display:block;letter-spacing:-.05em}.stat span{font-size:10px;color:var(--muted);font-weight:800;text-transform:uppercase}.nav{display:flex;gap:7px;overflow:auto;padding:8px 0 2px;scrollbar-width:none}.nav button{white-space:nowrap;border:1px solid var(--line);background:#fff;color:var(--muted);border-radius:999px;padding:10px 14px;font-size:12px;font-weight:850}.nav button.active{background:var(--ink);color:#fff;border-color:var(--ink)}.view{display:none}.view.active{display:block}.task{display:flex;align-items:flex-start;gap:10px;padding:11px 0;border-bottom:1px solid #f0edf5}.task:last-child{border:0}.task input{accent-color:var(--purple);width:18px;height:18px;margin-top:2px}.task.done .tasktext{text-decoration:line-through;color:#aaa}.tasktext{font-size:13px;font-weight:700;line-height:1.4}.task small{display:block;color:var(--muted);font-size:11px;font-weight:500;margin-top:3px}.progress{height:9px;background:#eeeaf6;border-radius:99px;overflow:hidden}.progress i{height:100%;display:block;background:linear-gradient(90deg,var(--purple),var(--pink));border-radius:99px;width:0}.wheel{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.wheelitem{background:#faf9fd;border-radius:15px;padding:12px}.wheelitem label{display:flex;justify-content:space-between;font-size:11px;font-weight:850;margin-bottom:8px}.wheelitem input{width:100%;accent-color:var(--purple)}.decision{border:1px solid var(--line);border-radius:16px;padding:14px;margin:10px 0}.decisiontop{display:flex;justify-content:space-between;gap:10px;align-items:center}.decision h3{font-size:14px;margin:0}.deadline{font-size:10px;font-weight:900;color:#b24b6b;background:#fff0f4;padding:6px 9px;border-radius:99px;white-space:nowrap}.decision p{font-size:12px;color:var(--muted);line-height:1.5;margin:8px 0}.decision select{border:1px solid var(--line);border-radius:10px;padding:7px;background:white;font-size:11px}.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.field{width:100%;border:1px solid var(--line);border-radius:12px;padding:11px;background:#fff;color:var(--ink);outline:none}.field:focus{border-color:var(--purple);box-shadow:0 0 0 3px #6d4aff18}textarea.field{min-height:90px;resize:vertical}.habitgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.habit{border:1px solid var(--line);border-radius:14px;padding:10px;text-align:center;background:#fff}.habit input{accent-color:var(--purple)}.habit span{display:block;font-size:10px;font-weight:800;margin-top:5px}.monthcard{background:#fff7e8;border-radius:16px;padding:16px}.monthcard h3{margin:4px 0 7px;font-size:20px}.book{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #f0edf5}.book:last-child{border:0}.bookcover{width:45px;height:58px;border-radius:8px;background:var(--purple);color:white;display:grid;place-items:center;font-size:20px;flex-shrink:0}.book:nth-child(2) .bookcover{background:var(--pink)}.book:nth-child(3) .bookcover{background:#1c9a83}.book b{font-size:12px}.book small{display:block;color:var(--muted);font-size:11px;line-height:1.4;margin-top:3px}.journal-date{font-size:12px;color:var(--muted);font-weight:800}.toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:var(--ink);color:white;padding:11px 16px;border-radius:99px;font-size:12px;opacity:0;pointer-events:none;transition:.25s;z-index:9}.toast.show{opacity:1}.bottomnav{display:none}.footer{text-align:center;color:#aaa2b7;font-size:10px;padding:25px 0}
+@media(max-width:760px){.app{padding:14px 13px 95px}.hero{padding:23px 20px}.hero-art{font-size:62px;right:12px;bottom:7px;opacity:.9}.hero p{max-width:75%}.grid{gap:11px}.span8,.span7,.span6,.span5,.span4{grid-column:1/-1}.panel{padding:16px}.top-actions .pillbtn{padding:9px 10px;font-size:11px}.stats{gap:6px}.stat{padding:10px}.stat strong{font-size:19px}.bottomnav{display:flex;position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);padding:8px 6px calc(8px + env(safe-area-inset-bottom));justify-content:space-around;z-index:10}.bottomnav button{border:0;background:transparent;color:var(--muted);font-size:9px;font-weight:800;display:grid;gap:3px;justify-items:center}.bottomnav button span{font-size:18px}.bottomnav button.active{color:var(--purple)}.habitgrid{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="topbar">
+  <div class="brand"><div class="brandmark">✦</div><div>2027 <small>THE YEAR OF BECOMING</small></div></div>
+  <div class="top-actions"><button class="pillbtn" id="installBtn" hidden>＋ Install</button><button class="pillbtn" id="exportBtn">↗ Backup</button></div>
+</header>
+<section class="hero">
+ <div class="hero-content">
+  <div class="eyebrow">A year designed by you · 01 / 01 — 12 / 31</div>
+  <h1>Make room<br>for your life.</h1>
+  <p>Build a future you’re proud of — without postponing joy until you get there. Small brave steps. A life with more freedom, connection and curiosity.</p>
+  <div class="hero-meta"><span class="tag">✦ Curious mind</span><span class="tag">↗ Brave choices</span><span class="tag">♡ More aliveness</span></div>
+ </div><div class="hero-art">🌈</div>
+</section>
+<nav class="nav" id="tabs">
+ <button class="active" data-view="today">☀ Today</button><button data-view="year">◎ 2027 Vision</button><button data-view="month">◷ Month</button><button data-view="week">▦ Week</button><button data-view="decisions">⚡ Decisions</button><button data-view="wheel">✿ Life wheel</button><button data-view="journal">✎ Journal</button><button data-view="inspire">♡ Inspiration</button>
+</nav>
+
+<section class="view active" id="today">
+ <div class="grid">
+  <div class="panel span7">
+   <div class="sectionhead"><div><div class="kicker" id="todayDate"></div><h2>Your daily spark ✨</h2></div><span>☀</span></div>
+   <div class="quote-card"><div class="quote" id="dailyQuote"></div><div class="quote-fa" id="dailyFa"></div><div class="tiny" id="quotePrompt"></div></div>
+   <div style="height:16px"></div><div class="sectionhead"><h2>Three things that matter</h2><span class="kicker">Focus, not frenzy</span></div>
+   <div id="dailyTasks"></div>
+   <button class="btn primary" style="margin-top:12px" id="saveDay">Save today ✓</button>
+  </div>
+  <div class="panel span5">
+   <div class="sectionhead"><h2>Today, gently</h2><span>🌱</span></div>
+   <div class="stats"><div class="stat"><strong id="doneCount">0/5</strong><span>Habits</span></div><div class="stat"><strong id="dayStreak">0</strong><span>Day notes</span></div><div class="stat"><strong id="yearDays">365</strong><span>Days to shape</span></div></div>
+   <div style="height:18px"></div><div class="kicker">Your tiny daily anchors</div>
+   <div class="habitgrid" id="habits"></div>
+   <div style="height:16px"></div><div class="monthcard"><div class="kicker">This month’s intention</div><h3 id="monthIntent"></h3><div class="tiny" id="monthNudge"></div></div>
+  </div>
+  <div class="panel full"><div class="sectionhead"><h2>End-of-day check-in</h2><span class="kicker">2 minutes · no judgement</span></div>
+   <div class="row"><div style="flex:1;min-width:130px"><label class="tiny">Energy (1–5)</label><input class="field" id="energy" type="range" min="1" max="5" value="3"></div><div style="flex:1;min-width:130px"><label class="tiny">Joy (1–5)</label><input class="field" id="joy" type="range" min="1" max="5" value="3"></div></div>
+   <label class="tiny">One thing I’m proud of</label><input class="field" id="proud" placeholder="Even if it was small…">
+   <label class="tiny">What do I need tomorrow?</label><input class="field" id="need" placeholder="Rest, courage, connection, clarity…">
+  </div>
+ </div>
+</section>
+
+<section class="view" id="year"><div class="grid">
+ <div class="panel span8"><div class="kicker">North star · December 31, 2027</div><h2 style="font-size:28px;letter-spacing:-.05em">A capable, connected and fully alive woman.</h2><p class="muted" style="line-height:1.65;font-size:13px">You have meaningful work that uses your analytical mind and your ability to communicate. You keep learning without making learning a hiding place. Your body feels stronger; your calendar contains friendship, play and adventure. Your relationships are chosen with honesty. You trust yourself because you keep the promises that matter — and renegotiate the ones that don’t.</p>
+ <div class="quote-card"><b>2027 rule:</b> Progress is not allowed to cost you your whole life.</div></div>
+ <div class="panel span4"><div class="kicker">Yearly scoreboard</div><div class="stats" style="grid-template-columns:1fr 1fr"><div class="stat"><strong>4</strong><span>Quarterly reviews</span></div><div class="stat"><strong>12</strong><span>Monthly resets</span></div><div class="stat"><strong>40</strong><span>Joy dates</span></div><div class="stat"><strong>1</strong><span>Brave direction</span></div></div></div>
+ <div class="panel full"><div class="sectionhead"><h2>Your 8 life pillars</h2><span class="kicker">Outcomes, not perfection</span></div><div id="pillars"></div></div>
+ <div class="panel full"><div class="sectionhead"><h2>Quarterly checkpoints</h2><span class="kicker">Review · adjust · continue</span></div>
+ <div class="row" style="align-items:stretch">
+  <div class="monthcard" style="flex:1;min-width:180px"><b>Q1 · Jan–Mar</b><h3>Build the base</h3><p class="tiny">Finish your cloud learning phase, sharpen your target role, establish sustainable weekly rhythms.</p></div>
+  <div class="monthcard" style="flex:1;min-width:180px;background:#f1edff"><b>Q2 · Apr–Jun</b><h3>Make the move</h3><p class="tiny">Turn skills into proof, pursue aligned roles, make space for travel and friendships.</p></div>
+  <div class="monthcard" style="flex:1;min-width:180px;background:#eaf8f1"><b>Q3 · Jul–Sep</b><h3>Expand life</h3><p class="tiny">Grow in your work, deepen community, take on a meaningful outdoor challenge.</p></div>
+  <div class="monthcard" style="flex:1;min-width:180px;background:#fff0f4"><b>Q4 · Oct–Dec</b><h3>Choose with clarity</h3><p class="tiny">Review what worked, make intentional relationship and career choices, celebrate evidence of growth.</p></div>
+ </div></div>
+ </div></section>
+
+<section class="view" id="month"><div class="grid">
+ <div class="panel span7"><div class="sectionhead"><div><div class="kicker">Monthly compass</div><h2 id="monthTitle">January · Begin with intention</h2></div><span>🧭</span></div><div class="quote-card"><div class="quote" id="monthQuote"></div><div class="quote-fa" id="monthPoem"></div></div><div style="height:14px"></div><div class="kicker">This month’s 3 priorities</div><div id="monthPriorities"></div></div>
+ <div class="panel span5"><div class="kicker">Monthly reset</div><h2>What matters now?</h2><label class="tiny">One decision I will move forward</label><textarea class="field" id="monthDecision" placeholder="I will decide / test / ask…"></textarea><label class="tiny">What I’m deliberately NOT doing</label><textarea class="field" id="notDoing" placeholder="I don't need to…"></textarea><button class="btn primary" id="saveMonth" style="margin-top:10px">Save monthly reset</button></div>
+ <div class="panel full"><div class="sectionhead"><h2>2027 month-by-month map</h2><span class="kicker">Tap a month to focus</span></div><div id="monthMap" class="row"></div></div>
+ </div></section>
+
+<section class="view" id="week"><div class="grid">
+ <div class="panel span7"><div class="sectionhead"><div><div class="kicker">Weekly plan</div><h2>Make the week count.</h2></div><span>▦</span></div><div class="quote-card"><div class="quote" id="weekQuote"></div><div class="tiny" style="margin-top:9px" id="weekPrompt"></div></div><div style="height:14px"></div><div id="weekTasks"></div></div>
+ <div class="panel span5"><div class="kicker">Weekly balance</div><h2>One of each, please.</h2><div id="weekBalance"></div><label class="tiny">The one thing I must protect this week</label><input class="field" id="protect" placeholder="A free evening, a workout, a friend…"><button class="btn primary" id="saveWeek" style="margin-top:10px">Save week</button></div>
+ <div class="panel full"><div class="sectionhead"><h2>Weekly review · Sunday</h2><span class="kicker">Learn, don't judge</span></div><label class="tiny">What gave me energy?</label><input class="field" id="weekEnergy" placeholder="…"><label class="tiny">What drained me unnecessarily?</label><input class="field" id="weekDrain" placeholder="…"><label class="tiny">One brave step for next week</label><input class="field" id="weekBrave" placeholder="…"></div>
+ </div></section>
+
+<section class="view" id="decisions"><div class="grid">
+ <div class="panel full"><div class="sectionhead"><div><div class="kicker">The decisions you must not leave floating</div><h2>Decision dashboard ⚡</h2></div><span class="tag" style="background:#fff0f4;color:#a33e64;border:0">Proposed deadlines · editable</span></div>
+ <p class="tiny">A deadline is a date to reach a considered decision — not a demand to force a particular outcome. For relationship and identity questions, the goal is clarity and an honest next step, not a rushed yes/no.</p>
+ <div id="decisionsList"></div></div>
+ <div class="panel full"><h2>Add your own decision</h2><div class="row"><input class="field" style="flex:2;min-width:180px" id="newDecision" placeholder="What needs a decision?"><input class="field" style="flex:1;min-width:145px" id="newDeadline" type="date"><button class="btn primary" id="addDecision">＋ Add</button></div></div>
+ </div></section>
+
+<section class="view" id="wheel"><div class="grid">
+ <div class="panel span7"><div class="sectionhead"><div><div class="kicker">Your life, in the round</div><h2>Wheel of life ✿</h2></div><span>0–10</span></div><p class="tiny">Rate how satisfied you feel today — not how successful you look. Update monthly. A low score is information, not failure.</p><div class="wheel" id="wheelInputs"></div><div style="height:14px"></div><button class="btn primary" id="saveWheel">Save this month’s wheel</button></div>
+ <div class="panel span5"><div class="kicker">Balance snapshot</div><h2 id="wheelScore">Your average: —</h2><div class="progress"><i id="wheelProgress"></i></div><p class="tiny" id="wheelMessage" style="line-height:1.6;margin-top:14px">A balanced life is not eight perfect scores. It is noticing what needs care and choosing one small action.</p><div class="quote-card" style="margin-top:14px"><b>Reflection:</b><br>Which area, if improved by just one point, would make the biggest positive difference to the rest of my life?</div></div>
+ <div class="panel full"><div class="sectionhead"><h2>My monthly care plan</h2><span class="kicker">One action per area is enough</span></div><div id="carePlan"></div></div>
+ </div></section>
+
+<section class="view" id="journal"><div class="grid">
+ <div class="panel span7"><div class="sectionhead"><div><div class="kicker">A page for the real you</div><h2>Daily journal ✎</h2></div><span>♡</span></div><div class="journal-date" id="journalDate"></div><label class="tiny">What is taking up space in my mind?</label><textarea class="field" id="mind" placeholder="Write freely. No editing, no performing."></textarea><label class="tiny">What am I avoiding — and what is the smallest honest step?</label><textarea class="field" id="avoid" placeholder="…"></textarea><label class="tiny">A moment I want to remember</label><textarea class="field" id="remember" placeholder="…"></textarea><button class="btn primary" id="saveJournal" style="margin-top:10px">Save journal page</button></div>
+ <div class="panel span5"><div class="kicker">Self-trust practice</div><h2>Keep one promise.</h2><p class="muted" style="font-size:13px;line-height:1.6">Choose a promise small enough to keep even on an ordinary, low-energy day. Self-trust grows from evidence, not from grand declarations.</p><div class="quote-card"><div class="quote">I can change direction without calling myself a failure.</div><div class="quote-fa">رهرو آن نیست که گه تند و گهی خسته رود<br>رهرو آن است که آهسته و پیوسته رود</div><div class="tiny">— منسوب به سعدی</div></div><div style="height:15px"></div><div class="kicker">Saved notes</div><div id="savedNotes" class="tiny">Your saved entries will appear here.</div></div>
+ </div></section>
+
+<section class="view" id="inspire"><div class="grid">
+ <div class="panel span6"><div class="sectionhead"><h2>Reading shelf 📚</h2><span class="kicker">Mix languages</span></div>
+ <div class="book"><div class="bookcover">01</div><div><b>Designing Your Life — Bill Burnett & Dave Evans</b><small>English · Career experiments, prototypes and choosing without waiting for perfect certainty.</small></div></div>
+ <div class="book"><div class="bookcover">02</div><div><b>چهار میثاق — دون میگوئل روئیز</b><small>فارسی · A short reflection on assumptions, self-talk and personal freedom.</small></div></div>
+ <div class="book"><div class="bookcover">03</div><div><b>Das Café am Rande der Welt — John Strelecky</b><small>Deutsch · A gentle prompt to reflect on meaning, purpose and how you spend your days.</small></div></div>
+ <div class="book"><div class="bookcover">04</div><div><b>Maybe You Should Talk to Someone — Lori Gottlieb</b><small>English · Relationships, change and the stories we tell ourselves.</small></div></div>
+ </div>
+ <div class="panel span6"><div class="sectionhead"><h2>Watchlist 🎬</h2><span class="kicker">Stories that open windows</span></div>
+ <div class="book"><div class="bookcover">🎥</div><div><b>Perfect Days</b><small>Film · Notice the beauty of ordinary rituals without shrinking your ambitions.</small></div></div>
+ <div class="book"><div class="bookcover">🎥</div><div><b>Frances Ha</b><small>Film · Friendship, uncertainty, creative identity and growing into your own life.</small></div></div>
+ <div class="book"><div class="bookcover">📺</div><div><b>The Bear</b><small>Series · Craft, pressure, teamwork — and a reminder that intensity needs care.</small></div></div>
+ <div class="book"><div class="bookcover">📺</div><div><b>Somebody Somewhere</b><small>Series · Belonging, friendship, humour and being accepted as you are.</small></div></div>
+ </div>
+ <div class="panel full"><div class="sectionhead"><h2>Useful corners of the internet</h2><span class="kicker">Learn · create · explore</span></div><div class="row">
+ <a class="tag" style="background:#f0ebff;color:#5639c6;border:0;text-decoration:none" href="https://roadmap.sh/" target="_blank" rel="noopener">roadmap.sh · tech learning</a>
+ <a class="tag" style="background:#e8f7f2;color:#24745f;border:0;text-decoration:none" href="https://www.coursera.org/" target="_blank" rel="noopener">Coursera · courses</a>
+ <a class="tag" style="background:#fff0f4;color:#a33e64;border:0;text-decoration:none" href="https://www.meetup.com/" target="_blank" rel="noopener">Meetup · community</a>
+ <a class="tag" style="background:#fff5df;color:#95621e;border:0;text-decoration:none" href="https://www.komoot.com/" target="_blank" rel="noopener">Komoot · adventures</a>
+ <a class="tag" style="background:#eaf6ff;color:#276b91;border:0;text-decoration:none" href="https://www.deepl.com/write" target="_blank" rel="noopener">DeepL Write · German</a>
+ <a class="tag" style="background:#f5edff;color:#7144a0;border:0;text-decoration:none" href="https://www.goodreads.com/" target="_blank" rel="noopener">Goodreads · reading</a>
+ </div></div>
+ </div></section>
+<div class="footer">Made for a life that feels like yours. · Your data stays in this browser unless you export it.</div>
+</div>
+<div class="bottomnav" id="mobileNav"><button class="active" data-view="today"><span>☀</span>Today</button><button data-view="year"><span>◎</span>Vision</button><button data-view="week"><span>▦</span>Week</button><button data-view="decisions"><span>⚡</span>Decide</button><button data-view="journal"><span>✎</span>Journal</button></div>
+<div class="toast" id="toast"></div>
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const key='becoming2027.v1';
+let data=JSON.parse(localStorage.getItem(key)||'{}');
+const save=()=>localStorage.setItem(key,JSON.stringify(data));
+const today=new Date(), iso=d=>d.toISOString().slice(0,10), dateKey=iso(today);
+const quotes=[
+["You do not need a perfect plan. You need a next honest step.","قرار نیست همه راه را بدانی؛ قدم بعدی را صادقانه بردار.","What is one action that would make today feel like yours?"],
+["Build a life you don't constantly need a holiday from.","زندگی را طوری بساز که از آن فرار نکنی.","Where can you create a little more ease today?"],
+["Courage is clarity in motion.","شجاعت یعنی حرکت کردن، حتی وقتی همه‌چیز روشن نیست.","What conversation or action are you postponing?"],
+["Your curiosity is not a distraction. Give it a place in your life.","کنجکاوی‌ات را خاموش نکن؛ برایش جا باز کن.","What would you explore if you didn't need to be good at it?"],
+["Consistency is kinder than intensity.","پیوستگی، مهربان‌تر از فشارِ بی‌وقفه است.","What is the smallest version you can actually sustain?"],
+["You are allowed to want both achievement and a joyful ordinary Tuesday.","هم موفقیت را بخواه، هم یک سه‌شنبه معمولیِ شاد را.","What can you do today just because it brings joy?"],
+["A decision is not a verdict on your worth. It is a direction you can review.","تصمیم، حکم ارزشمندی تو نیست؛ مسیری است که می‌توانی بازبینی‌اش کنی.","What evidence do you need before deciding?"],
+["Don't confuse being busy with becoming.","مشغول بودن همیشه به معنای رشد کردن نیست.","Which task matters, and which one is just noise?"],
+["Make your world bigger: learn, meet, move, laugh.","جهانت را بزرگ‌تر کن: یاد بگیر، آشنا شو، حرکت کن، بخند.","What is one new experience to put on your calendar?"],
+["Rest is part of the plan, not a reward for finishing everything.","استراحت بخشی از برنامه است، نه جایزه تمام کردن همه‌چیز.","What can you leave unfinished without guilt?"],
+["You can be a beginner and still be a serious person.","می‌توانی تازه‌کار باشی و در عین حال جدی و توانمند.","Where would a beginner's mindset help?"],
+["Choose the life that lets you respect yourself in the morning.","زندگی‌ای را انتخاب کن که صبح بتوانی به خودت احترام بگذاری.","What choice aligns with your values, not your fear?"]
+];
+const daily=quotes[Math.floor((Date.UTC(today.getFullYear(),today.getMonth(),today.getDate())/86400000))%quotes.length];
+$('#todayDate').textContent=today.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+$('#dailyQuote').textContent='“'+daily[0]+'”';$('#dailyFa').textContent=daily[1];$('#quotePrompt').textContent='↳ '+daily[2];
+$('#journalDate').textContent=today.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
+const habits=['Move my body','Learn 25 min','Connect with someone','Make / explore','Wind down'];
+function renderHabits(){let h=data.habits?.[dateKey]||[];$('#habits').innerHTML=habits.map((x,i)=>`<label class="habit"><input type="checkbox" data-habit="${i}" ${h.includes(i)?'checked':''}><span>${x}</span></label>`).join('');$$('[data-habit]').forEach(el=>el.onchange=()=>{let a=data.habits?.[dateKey]||[];let i=+el.dataset.habit;a=el.checked?[...new Set([...a,i])]:a.filter(n=>n!==i);data.habits={...data.habits,[dateKey]:a};save();updateStats()});updateStats()}
+function updateStats(){let n=(data.habits?.[dateKey]||[]).length;$('#doneCount').textContent=n+'/5';$('#dayStreak').textContent=Object.keys(data.journals||{}).length;let start=new Date('2027-01-01'),end=new Date('2027-12-31');$('#yearDays').textContent=today<start?365:today>end?0:Math.ceil((end-today)/86400000)+1}
+renderHabits();
+const dailyDefaults=['One meaningful career step','One action for my body or mind','One moment of connection or joy'];
+function renderDaily(){let a=data.dailyTasks?.[dateKey]||dailyDefaults;$('#dailyTasks').innerHTML=a.map((t,i)=>`<div class="task"><input type="checkbox" data-done="${i}" ${(data.dailyDone?.[dateKey]||[]).includes(i)?'checked':''}><div class="tasktext"><input class="field" style="padding:7px 9px;font-size:12px;font-weight:700" data-task="${i}" value="${esc(t)}"></div></div>`).join('');$$('[data-task]').forEach(el=>el.onchange=()=>{a[+el.dataset.task]=el.value;data.dailyTasks={...data.dailyTasks,[dateKey]:a};save()});$$('[data-done]').forEach(el=>el.onchange=()=>{let v=data.dailyDone?.[dateKey]||[],i=+el.dataset.done;v=el.checked?[...v,i]:v.filter(x=>x!==i);data.dailyDone={...data.dailyDone,[dateKey]:v};save()})}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+renderDaily();
+const months=[
+['January','Start where you are','Clarity before speed','Define your target roles and a weekly rhythm.','Make a first draft of your 2027 priorities.','Protect one evening for joy.'],
+['February','Turn learning into proof','Show, don’t just study','Build one small cloud/data project and document it.','Keep a consistent application routine.','Plan one social or cultural outing each week.'],
+['March','Choose your next professional step','Evidence beats self-doubt','Review training, skills and portfolio; decide the next learning gap.','Review job-search positioning and CV.','Try one new activity or place.'],
+['April','Move with intention','Apply, connect, iterate','Set a focused target-role shortlist and outreach rhythm.','Ask for feedback on your portfolio.','Book a day trip or mini-adventure.'],
+['May','Grow your circle','Connection is a practice','Attend two professional or interest-based events.','Follow up with people you genuinely liked.','Schedule a friend date.'],
+['June','Mid-year truth check','Adjust without drama','Review career direction, finances and progress.','Decide what to stop doing.','Take a proper break.'],
+['July','Make summer memorable','Joy belongs on the calendar','Take a meaningful outdoor challenge at your own pace.','Keep skills warm with a small project.','Say yes to an experience.'],
+['August','Build depth','Less scattered, more skilled','Choose one technical theme to deepen.','Create a second portfolio case study.','Make time for creativity.'],
+['September','Strengthen foundations','Small systems, big freedom','Review work direction and sustainable routines.','Refresh German and communication practice.','Reconnect with friends.'],
+['October','Honest conversations','Clarity is a form of care','Review relationship needs and have any necessary honest conversations.','Assess what is working in daily life.','Plan something playful.'],
+['November','Consolidate','Keep what works','Review career growth, money habits and next-year options.','Write down evidence of progress.','Create a gratitude / memory list.'],
+['December','Celebrate and choose','You are not starting from zero','Complete a year review and set 2028 intentions.','Name what you learned about yourself.','Celebrate with people you love.']
+];
+let monthIndex=today.getFullYear()===2027?today.getMonth():0;
+function renderMonth(){let m=months[monthIndex];$('#monthTitle').textContent=m[0]+' · '+m[1];$('#monthQuote').textContent='“'+m[2]+'.”';$('#monthPoem').textContent=['هر روز، فرصتی‌ست برای دوباره آغاز کردن.','راه با قدم‌های کوچک ساخته می‌شود.'][monthIndex%2];$('#monthPriorities').innerHTML=m.slice(3).map((x,i)=>`<div class="task"><span>${['✦','↗','♡'][i]}</span><div class="tasktext">${x}</div></div>`).join('');$('#monthIntent').textContent=m[1];$('#monthNudge').textContent=m[2];$('#monthMap').innerHTML=months.map((x,i)=>`<button class="pillbtn" data-month="${i}" style="${i===monthIndex?'background:#17142b;color:white':''}">${x[0].slice(0,3)}</button>`).join('');$$('[data-month]').forEach(b=>b.onclick=()=>{monthIndex=+b.dataset.month;renderMonth()});let s=data.monthly?.[monthIndex]||{};$('#monthDecision').value=s.decision||'';$('#notDoing').value=s.stop||''}
+renderMonth();
+const weekQuote=['Plan a week that has room to breathe.','Do the important thing before the urgent things multiply.','A good week includes people, play and pause.','You can make progress without making everything a priority.'][Math.floor((Date.now()/604800000))%4];
+$('#weekQuote').textContent='“'+weekQuote+'”';$('#weekPrompt').textContent='↳ What would make Friday-you feel quietly proud?';
+const weekTasks=['Career / learning: 3 focused sessions','Movement: 2–4 enjoyable sessions','Relationships: reach out or meet someone','Adventure / creativity: one new or playful thing','Admin / home: one contained reset','Rest: protect one genuinely free block'];
+$('#weekTasks').innerHTML=weekTasks.map((t,i)=>`<div class="task"><input type="checkbox" data-week="${i}" ${(data.weekDone||[]).includes(i)?'checked':''}><div class="tasktext">${t}</div></div>`).join('');
+$$('[data-week]').forEach(el=>el.onchange=()=>{let a=data.weekDone||[],i=+el.dataset.week;a=el.checked?[...a,i]:a.filter(x=>x!==i);data.weekDone=a;save()});
+$('#weekBalance').innerHTML=['Work / learning','Body / movement','Friendship / love','Play / creativity','Rest / recovery'].map((x,i)=>`<div class="task"><span>${['🚀','💪','❤️','🎨','🌙'][i]}</span><div class="tasktext">${x}<small>${['One meaningful outcome','Move in a way that feels good','One real connection','Something with no productivity goal','A boundary around time'][i]}</small></div></div>`).join('');
+const decisions=[
+['Career direction','Choose the primary target lane: Data/BI, Cloud Data, or Technical BA / AI Solutions. Use real job feedback, energy and skill fit.','2027-01-31'],
+['Portfolio proof','Choose one small, finished project that demonstrates SQL/Python/cloud or data quality; publish a clear README.','2027-02-28'],
+['Certification strategy','Decide which training certifications are worth pursuing based on job ads and exam costs — not certificate collecting.','2027-03-15'],
+['Job-search operating system','Set a sustainable weekly application, networking and interview-practice rhythm; review conversion rates monthly.','2027-03-31'],
+['German learning','Decide the next German-learning format and a practical speaking goal for the first half of the year.','2027-04-15'],
+['Money & independence','Create a simple monthly budget, savings target and financial check-in routine.','2027-04-30'],
+['Relationship clarity','Write down needs, non-negotiables and what a mutually playful, respectful relationship looks like; have an honest conversation and decide the next step.','2027-06-30'],
+['Life outside work','Choose a recurring social / creative activity and one outdoor challenge for the second half of the year.','2027-07-15'],
+['Year-end direction','Review what genuinely improved your life and decide what to carry into 2028.','2027-12-10']
+];
+data.decisions=data.decisions||decisions.map(d=>({title:d[0],detail:d[1],deadline:d[2],status:'Not started'}));
+function renderDecisions(){$('#decisionsList').innerHTML=data.decisions.map((d,i)=>`<div class="decision"><div class="decisiontop"><h3>${esc(d.title)}</h3><span class="deadline">Due ${esc(d.deadline)}</span></div><p>${esc(d.detail)}</p><div class="row"><select data-status="${i}">${['Not started','Exploring','Decision made','In progress','Done','Deferred'].map(s=>`<option ${d.status===s?'selected':''}>${s}</option>`).join('')}</select><input type="date" class="field" style="width:auto;padding:6px 8px;font-size:11px" data-deadline="${i}" value="${esc(d.deadline)}"></div></div>`).join('');$$('[data-status]').forEach(e=>e.onchange=()=>{data.decisions[+e.dataset.status].status=e.value;save()});$$('[data-deadline]').forEach(e=>e.onchange=()=>{data.decisions[+e.dataset.deadline].deadline=e.value;save();renderDecisions()})}
+renderDecisions();
+const areas=['Career & contribution','Health & vitality','Mind & emotional life','Love & partnership','Friendship & community','Adventure & freedom','Creativity & learning','Home & finances'];
+$('#wheelInputs').innerHTML=areas.map((a,i)=>`<div class="wheelitem"><label><span>${a}</span><b id="score${i}">5</b></label><input type="range" min="0" max="10" value="${data.wheel?.[i]??5}" data-wheel="${i}"></div>`).join('');
+function wheelUpdate(){let vals=$$('[data-wheel]').map(e=>+e.value),avg=vals.reduce((a,b)=>a+b,0)/vals.length;vals.forEach((v,i)=>$('#score'+i).textContent=v);$('#wheelScore').textContent='Your average: '+avg.toFixed(1)+'/10';$('#wheelProgress').style.width=(avg*10)+'%';$('#wheelMessage').textContent=avg>=7?'Notice what is working and protect it. Your next step is refinement, not adding pressure.':avg>=4?'Choose one area to support this month. One point of improvement is meaningful.':'Be kind and specific: what support, boundary or small change would help most right now?'}
+$$('[data-wheel]').forEach(e=>e.oninput=wheelUpdate);wheelUpdate();
+$('#carePlan').innerHTML=areas.map((a,i)=>`<div class="task"><span>${['🚀','💪','🧠','❤️','🫶','🌍','🎨','🏡'][i]}</span><div class="tasktext">${a}<input class="field" style="margin-top:6px;padding:8px;font-size:11px" data-care="${i}" placeholder="One small action this month…"></div></div>`).join('');
+$('#monthIntent').textContent=months[monthIndex][1];$('#monthNudge').textContent=months[monthIndex][2];
+function showToast(t){let x=$('#toast');x.textContent=t;x.classList.add('show');setTimeout(()=>x.classList.remove('show'),1900)}
+$$('[data-view]').forEach(b=>b.onclick=()=>{let v=b.dataset.view;$$('.view').forEach(x=>x.classList.toggle('active',x.id===v));$$('[data-view]').forEach(x=>x.classList.toggle('active',x.dataset.view===v));window.scrollTo({top:0,behavior:'smooth'})});
+$('#saveDay').onclick=()=>{data.dayNotes={...(data.dayNotes||{}),[dateKey]:{energy:$('#energy').value,joy:$('#joy').value,proud:$('#proud').value,need:$('#need').value}};save();showToast('Today saved. You showed up. ✨')};
+$('#saveMonth').onclick=()=>{data.monthly={...(data.monthly||{}),[monthIndex]:{decision:$('#monthDecision').value,stop:$('#notDoing').value}};save();showToast('Monthly reset saved')};
+$('#saveWeek').onclick=()=>{data.weekly={protect:$('#protect').value,energy:$('#weekEnergy').value,drain:$('#weekDrain').value,brave:$('#weekBrave').value};save();showToast('Week saved')};
+$('#saveWheel').onclick=()=>{data.wheel=$$('[data-wheel]').map(e=>+e.value);data.care=$$('[data-care]').map(e=>e.value);save();showToast('Your life wheel is saved ✿')};
+$('#saveJournal').onclick=()=>{data.journals={...(data.journals||{}),[dateKey]:{mind:$('#mind').value,avoid:$('#avoid').value,remember:$('#remember').value}};save();renderSaved();updateStats();showToast('Journal page saved ♡')};
+function renderSaved(){let j=data.journals||{};$('#savedNotes').innerHTML=Object.keys(j).sort().reverse().slice(0,5).map(k=>`<div class="task"><b>${k}</b><span>${esc((j[k].remember||j[k].mind||'Saved entry').slice(0,90))}</span></div>`).join('')||'Your saved entries will appear here.'}
+renderSaved();
+$('#addDecision').onclick=()=>{let t=$('#newDecision').value.trim(),d=$('#newDeadline').value;if(!t||!d){showToast('Add a decision and a deadline');return}data.decisions.push({title:t,detail:'Define the options, evidence needed and the smallest next step.',deadline:d,status:'Not started'});save();renderDecisions();$('#newDecision').value='';$('#newDeadline').value='';showToast('Decision added')};
+$('#exportBtn').onclick=()=>{let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='2027-becoming-backup.json';a.click();URL.revokeObjectURL(a.href);showToast('Backup exported')};
+let deferredPrompt;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;$('#installBtn').hidden=false});$('#installBtn').onclick=async()=>{if(deferredPrompt){deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;$('#installBtn').hidden=true}else showToast('Use browser menu → Add to Home screen')};
+if('serviceWorker'in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>
