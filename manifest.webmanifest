@@ -1,11 +1,11 @@
 {
-  "name": "2027 — The Year of Becoming",
-  "short_name": "Becoming 2027",
+  "name": "Becoming",
+  "short_name": "Becoming",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#f8f6ff",
   "theme_color": "#17142b",
-  "description": "A personal bullet journal for a meaningful, joyful and balanced 2027.",
+  "description": "Your bold, joyful personal journal and life planner.",
   "icons": [
     {
       "src": "icon-192.png",
